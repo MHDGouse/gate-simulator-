@@ -1,0 +1,839 @@
+{
+  "schema_name": "DoclingDocument",
+  "version": "1.10.0",
+  "name": "CS_2026_Syllabus",
+  "origin": {
+    "mimetype": "application/pdf",
+    "binary_hash": 8240037062629670800,
+    "filename": "CS_2026_Syllabus.pdf"
+  },
+  "furniture": {
+    "self_ref": "#/furniture",
+    "children": [],
+    "content_layer": "furniture",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "body": {
+    "self_ref": "#/body",
+    "children": [
+      {
+        "$ref": "#/texts/0"
+      },
+      {
+        "$ref": "#/texts/1"
+      },
+      {
+        "$ref": "#/texts/2"
+      },
+      {
+        "$ref": "#/texts/3"
+      },
+      {
+        "$ref": "#/texts/4"
+      },
+      {
+        "$ref": "#/texts/5"
+      },
+      {
+        "$ref": "#/texts/6"
+      },
+      {
+        "$ref": "#/texts/7"
+      },
+      {
+        "$ref": "#/texts/8"
+      },
+      {
+        "$ref": "#/texts/9"
+      },
+      {
+        "$ref": "#/texts/10"
+      },
+      {
+        "$ref": "#/texts/11"
+      },
+      {
+        "$ref": "#/texts/12"
+      },
+      {
+        "$ref": "#/texts/13"
+      },
+      {
+        "$ref": "#/texts/14"
+      },
+      {
+        "$ref": "#/texts/15"
+      },
+      {
+        "$ref": "#/texts/16"
+      },
+      {
+        "$ref": "#/texts/17"
+      },
+      {
+        "$ref": "#/texts/18"
+      },
+      {
+        "$ref": "#/texts/19"
+      },
+      {
+        "$ref": "#/texts/20"
+      },
+      {
+        "$ref": "#/texts/21"
+      },
+      {
+        "$ref": "#/texts/22"
+      },
+      {
+        "$ref": "#/texts/23"
+      },
+      {
+        "$ref": "#/texts/24"
+      },
+      {
+        "$ref": "#/texts/25"
+      }
+    ],
+    "content_layer": "body",
+    "name": "_root_",
+    "label": "unspecified"
+  },
+  "groups": [],
+  "texts": [
+    {
+      "self_ref": "#/texts/0",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 812.9999980273437,
+            "r": 543.316837632,
+            "b": 801.9599980273438,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            133
+          ]
+        }
+      ],
+      "orig": "GATE 2026                                                                                         IIT Guwahati | Organizing Institute",
+      "text": "GATE 2026                                                                                         IIT Guwahati | Organizing Institute"
+    },
+    {
+      "self_ref": "#/texts/1",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 77.664,
+            "t": 768.2450780273438,
+            "r": 506.31,
+            "b": 756.435736209162,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            46
+          ]
+        }
+      ],
+      "orig": "CS Computer Science and Information Technology",
+      "text": "CS Computer Science and Information Technology",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/2",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 739.4540780273437,
+            "r": 258.89,
+            "b": 730.1680998455256,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            34
+          ]
+        }
+      ],
+      "orig": "Section 1: Engineering Mathematics",
+      "text": "Section 1: Engineering Mathematics",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/3",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 719.3507180273438,
+            "r": 526.1261599999995,
+            "b": 680.6852780273437,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            252
+          ]
+        }
+      ],
+      "orig": "Discrete Mathematics: Propositional and first order logic. Sets, relations, functions, partial orders and lattices.  Monoids,  Groups.  Graphs:  connectivity,  matching,  colouring.  Combinatorics:  counting, recurrence relations, generating functions.",
+      "text": "Discrete Mathematics: Propositional and first order logic. Sets, relations, functions, partial orders and lattices.  Monoids,  Groups.  Graphs:  connectivity,  matching,  colouring.  Combinatorics:  counting, recurrence relations, generating functions."
+    },
+    {
+      "self_ref": "#/texts/4",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 669.6707180273437,
+            "r": 526.2015199999997,
+            "b": 645.6452780273437,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            115
+          ]
+        }
+      ],
+      "orig": "Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition.",
+      "text": "Linear Algebra: Matrices, determinants, system of linear equations, eigenvalues and eigenvectors, LU decomposition."
+    },
+    {
+      "self_ref": "#/texts/5",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 634.5107180273437,
+            "r": 526.0980799999996,
+            "b": 610.4852780273437,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            113
+          ]
+        }
+      ],
+      "orig": "Calculus:  Limits,  continuity  and  differentiability,  Maxima  and  minima,  Mean  value  theorem, Integration.",
+      "text": "Calculus:  Limits,  continuity  and  differentiability,  Maxima  and  minima,  Mean  value  theorem, Integration."
+    },
+    {
+      "self_ref": "#/texts/6",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 599.4407180273437,
+            "r": 526.4399999999999,
+            "b": 575.4152780273437,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            197
+          ]
+        }
+      ],
+      "orig": "Probability and Statistics: Random variables, Uniform, normal, exponential, Poisson and binomial distributions. Mean, median, mode and standard deviation. Conditional probability and Bayes theorem.",
+      "text": "Probability and Statistics: Random variables, Uniform, normal, exponential, Poisson and binomial distributions. Mean, median, mode and standard deviation. Conditional probability and Bayes theorem."
+    },
+    {
+      "self_ref": "#/texts/7",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 563.9840780273437,
+            "r": 193.73,
+            "b": 554.6980998455256,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            24
+          ]
+        }
+      ],
+      "orig": "Section 2: Digital Logic",
+      "text": "Section 2: Digital Logic",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/8",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 543.7607180273437,
+            "r": 526.4399999999999,
+            "b": 519.7352780273437,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            144
+          ]
+        }
+      ],
+      "orig": "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point).",
+      "text": "Boolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer arithmetic (fixed and floating point)."
+    },
+    {
+      "self_ref": "#/texts/9",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 508.30407802734373,
+            "r": 340.03,
+            "b": 499.0180998455255,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            49
+          ]
+        }
+      ],
+      "orig": "Section 3: Computer Organization and Architecture",
+      "text": "Section 3: Computer Organization and Architecture",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/10",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 488.2007180273437,
+            "r": 526.2440799999998,
+            "b": 449.51527802734375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            228
+          ]
+        }
+      ],
+      "orig": "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline  hazards.  Memory  hierarchy:  cache,  main  memory  and  secondary  storage;  I/O  interface (interrupt and DMA mode).",
+      "text": "Machine instructions and addressing modes. ALU, data-path and control unit. Instruction pipelining, pipeline  hazards.  Memory  hierarchy:  cache,  main  memory  and  secondary  storage;  I/O  interface (interrupt and DMA mode)."
+    },
+    {
+      "self_ref": "#/texts/11",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 438.08407802734376,
+            "r": 304.15,
+            "b": 428.79809984552554,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            42
+          ]
+        }
+      ],
+      "orig": "Section 4: Programming and Data Structures",
+      "text": "Section 4: Programming and Data Structures",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/12",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 417.9807180273437,
+            "r": 526.0108799999996,
+            "b": 393.95527802734375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            116
+          ]
+        }
+      ],
+      "orig": "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs.",
+      "text": "Programming in C. Recursion. Arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps, graphs."
+    },
+    {
+      "self_ref": "#/texts/13",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 382.40407802734376,
+            "r": 185.57,
+            "b": 373.11809984552553,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            21
+          ]
+        }
+      ],
+      "orig": "Section 5: Algorithms",
+      "text": "Section 5: Algorithms",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/14",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 362.3007180273437,
+            "r": 526.0771199999996,
+            "b": 323.7552780273438,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            235
+          ]
+        }
+      ],
+      "orig": "Searching,  sorting,  hashing.  Asymptotic  worst  case  time  and  space  complexity.  Algorithm  design techniques:  greedy,  dynamic  programming  and  divide-and-conquer.  Graph  traversals,  minimum spanning trees, shortest paths.",
+      "text": "Searching,  sorting,  hashing.  Asymptotic  worst  case  time  and  space  complexity.  Algorithm  design techniques:  greedy,  dynamic  programming  and  divide-and-conquer.  Graph  traversals,  minimum spanning trees, shortest paths."
+    },
+    {
+      "self_ref": "#/texts/15",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 312.2040780273437,
+            "r": 239.81,
+            "b": 302.9180998455256,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            36
+          ]
+        }
+      ],
+      "orig": "Section  6:  Theory  of  Computation",
+      "text": "Section  6:  Theory  of  Computation",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/16",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 292.0707180273437,
+            "r": 526.4423999999999,
+            "b": 268.0452780273438,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            173
+          ]
+        }
+      ],
+      "orig": "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability.",
+      "text": "Regular expressions and finite automata. Context-free grammars and push-down automata. Regular and context-free languages, pumping lemma. Turing machines and undecidability."
+    },
+    {
+      "self_ref": "#/texts/17",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 256.6140780273438,
+            "r": 214.73,
+            "b": 247.32809984552557,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            26
+          ]
+        }
+      ],
+      "orig": "Section 7: Compiler Design",
+      "text": "Section 7: Compiler Design",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/18",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 236.51071802734373,
+            "r": 526.2795999999997,
+            "b": 197.84527802734374,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            231
+          ]
+        }
+      ],
+      "orig": "Lexical  analysis,  parsing,  syntax-directed  translation.  Runtime  environments.  Intermediate  code generation. Local optimization, Data flow analyses: constant propagation, liveness analysis, common sub expression elimination.",
+      "text": "Lexical  analysis,  parsing,  syntax-directed  translation.  Runtime  environments.  Intermediate  code generation. Local optimization, Data flow analyses: constant propagation, liveness analysis, common sub expression elimination."
+    },
+    {
+      "self_ref": "#/texts/19",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 186.41407802734375,
+            "r": 218.92999999999998,
+            "b": 177.12809984552553,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            27
+          ]
+        }
+      ],
+      "orig": "Section 8: Operating System",
+      "text": "Section 8: Operating System",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/20",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 166.31071802734368,
+            "r": 526.3364799999998,
+            "b": 142.2852780273438,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            189
+          ]
+        }
+      ],
+      "orig": "System  calls,  processes,  threads,  inter-process  communication,  concurrency  and  synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems.",
+      "text": "System  calls,  processes,  threads,  inter-process  communication,  concurrency  and  synchronization. Deadlock. CPU and I/O scheduling. Memory management and virtual memory. File systems."
+    },
+    {
+      "self_ref": "#/texts/21",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 130.7140780273437,
+            "r": 179.57,
+            "b": 121.4280998455256,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            20
+          ]
+        }
+      ],
+      "orig": "Section 9: Databases",
+      "text": "Section 9: Databases",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/22",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 1,
+          "bbox": {
+            "l": 72.024,
+            "t": 110.61071802734375,
+            "r": 526.0660799999996,
+            "b": 86.58527802734375,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            205
+          ]
+        }
+      ],
+      "orig": "ER-model.  Relational  model:  relational  algebra,  tuple  calculus,  SQL.  Integrity  constraints,  normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control.",
+      "text": "ER-model.  Relational  model:  relational  algebra,  tuple  calculus,  SQL.  Integrity  constraints,  normal forms. File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control."
+    },
+    {
+      "self_ref": "#/texts/23",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "furniture",
+      "label": "page_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 72.024,
+            "t": 812.9999980273437,
+            "r": 543.316837632,
+            "b": 801.9599980273438,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            133
+          ]
+        }
+      ],
+      "orig": "GATE 2026                                                                                         IIT Guwahati | Organizing Institute",
+      "text": "GATE 2026                                                                                         IIT Guwahati | Organizing Institute"
+    },
+    {
+      "self_ref": "#/texts/24",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 72.024,
+            "t": 776.4340780273437,
+            "r": 238.37,
+            "b": 767.1480998455256,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            29
+          ]
+        }
+      ],
+      "orig": "Section 10: Computer Networks",
+      "text": "Section 10: Computer Networks",
+      "level": 1
+    },
+    {
+      "self_ref": "#/texts/25",
+      "parent": {
+        "$ref": "#/body"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [
+        {
+          "page_no": 2,
+          "bbox": {
+            "l": 72.024,
+            "t": 756.1907180273437,
+            "r": 526.4399999999999,
+            "b": 673.9652780273437,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "charspan": [
+            0,
+            570
+          ]
+        }
+      ],
+      "orig": "Concept of layering: OSI and TCP/IP Protocol Stacks; Basics of packet, circuit and virtual circuitswitching;  Data  link  layer:  framing,  error  detection,  Medium  Access  Control,  Ethernet  bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing,  IPv4,  CIDR  notation,  Basics  of  IP  support  protocols  (ARP,  DHCP,  ICMP),  Network Address Translation (NAT); Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email.",
+      "text": "Concept of layering: OSI and TCP/IP Protocol Stacks; Basics of packet, circuit and virtual circuitswitching;  Data  link  layer:  framing,  error  detection,  Medium  Access  Control,  Ethernet  bridging; Routing protocols: shortest path, flooding, distance vector and link state routing; Fragmentation and IP addressing,  IPv4,  CIDR  notation,  Basics  of  IP  support  protocols  (ARP,  DHCP,  ICMP),  Network Address Translation (NAT); Transport layer: flow control and congestion control, UDP, TCP, sockets; Application layer protocols: DNS, SMTP, HTTP, FTP, Email."
+    }
+  ],
+  "pictures": [],
+  "tables": [],
+  "key_value_items": [],
+  "form_items": [],
+  "pages": {
+    "1": {
+      "size": {
+        "width": 595.5599975585938,
+        "height": 842.0399780273438
+      },
+      "page_no": 1
+    },
+    "2": {
+      "size": {
+        "width": 595.5599975585938,
+        "height": 842.0399780273438
+      },
+      "page_no": 2
+    }
+  }
+}

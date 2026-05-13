@@ -1,0 +1,31 @@
+
+> gate-simulator-next@0.1.0 dev
+> next dev --port 3001
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.31.227:3001
+- Environments: .env
+
+✓ Starting...
+✓ Ready in 1575ms
+ GET /api/seed 201 in 2.4s (compile: 753ms, render: 1681ms)
+ GET / 200 in 1279ms (compile: 808ms, render: 471ms)
+ GET /api/auth/me 401 in 549ms (compile: 532ms, render: 17ms)
+ GET /api/auth/me 401 in 18ms (compile: 9ms, render: 10ms)
+ GET /register 200 in 1456ms (compile: 1397ms, render: 58ms)
+ POST /api/auth/register 201 in 1154ms (compile: 319ms, render: 835ms)
+ GET /login?registered=true 200 in 876ms (compile: 801ms, render: 75ms)
+ POST /api/auth/login 200 in 1509ms (compile: 464ms, render: 1046ms)
+ GET /profile 200 in 848ms (compile: 766ms, render: 83ms)
+ GET /profile 200 in 66ms (compile: 9ms, render: 57ms)
+ GET /api/auth/me 200 in 90ms (compile: 10ms, render: 80ms)
+ GET /api/auth/me 200 in 64ms (compile: 3ms, render: 61ms)
+ GET / 200 in 78ms (compile: 10ms, render: 68ms)
+ GET /api/auth/me 200 in 79ms (compile: 11ms, render: 68ms)
+ GET /api/auth/me 200 in 88ms (compile: 12ms, render: 75ms)
+ GET /api/tests/generate?mode=full_length&type=PYQ&year=2025 200 in 599ms (compile: 351ms, render: 248ms)
+ GET /exam 200 in 218ms (compile: 153ms, render: 65ms)
+ POST /api/tests/submit 201 in 531ms (compile: 412ms, render: 119ms)
+✓ Compiled in 999ms
+[?25h
