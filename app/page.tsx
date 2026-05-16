@@ -127,6 +127,12 @@ export default function HomePage() {
   const [sylModal, setSylModal] = useState<{ card: ExamCard; syllabusData: SyllabusEntry[] } | null>(null);
   const [examLoading, setExamLoading] = useState(false);
 
+  // Real-time filtered counts from DB
+  const [filteredCount, setFilteredCount] = useState(0);
+  const [filteredCsCount, setFilteredCsCount] = useState(0);
+  const [filteredGaCount, setFilteredGaCount] = useState(0);
+  const [countLoading, setCountLoading] = useState(false);
+
   // Fetch stats from DB and syllabus
   useEffect(() => {
     Promise.all([
@@ -140,6 +146,29 @@ export default function HomePage() {
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
+
+  // Fetch real-time filtered count from DB whenever filters change
+  useEffect(() => {
+    if (!stats) return;
+
+    const params = new URLSearchParams();
+    if (selSubject) params.set('subject', selSubject);
+    if (selTopic) params.set('topic', selTopic);
+    if (selYear) params.set('year', selYear);
+    if (selShift) params.set('shift', selShift);
+    params.set('includeGA', String(includeGA));
+
+    setCountLoading(true);
+    fetch(`/api/questions/count?${params.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setFilteredCount(data.count ?? 0);
+        setFilteredCsCount(data.csCount ?? 0);
+        setFilteredGaCount(data.gaCount ?? 0);
+      })
+      .catch(console.error)
+      .finally(() => setCountLoading(false));
+  }, [stats, selSubject, selTopic, selYear, selShift, includeGA]);
 
   if (loading) {
     return (
@@ -158,29 +187,6 @@ export default function HomePage() {
   const topics = selSubject ? Object.keys(stats.subjectsData[selSubject]?.topics || {}) : [];
   const subjectsData = stats.subjectsData;
 
-  // Compute filtered question count
-  const getFilteredCount = () => {
-    let total = 0;
-    if (selSubject) {
-      if (selTopic) {
-        total = subjectsData[selSubject]?.topics?.[selTopic]?.question_count || 0;
-      } else {
-        total = subjectsData[selSubject]?.question_count || 0;
-      }
-    } else {
-      // All subjects
-      for (const s of subjects) {
-        total += subjectsData[s]?.question_count || 0;
-      }
-    }
-    if (includeGA) {
-      total += stats.gaCount;
-    }
-    return total;
-  };
-
-  const filteredCount = getFilteredCount();
-
   // Build dynamic exam cards from DB data
   const examCards: ExamCard[] = stats.years.map((year, idx) => {
     const yearShifts = stats.shifts.length > 0 ? stats.shifts : [""];
@@ -189,8 +195,8 @@ export default function HomePage() {
       id: `${year}-${shift.toLowerCase().replace(/\s+/g, "")}`,
       year: String(year),
       shift: shift || "All Shifts",
-      title: `GATE ${year}${shift ? ` ${shift.replace("Shift ", "S")}` : ""}`,
-      subtitle: `Computer Science & IT${shift ? ` · ${shift}` : ""}`,
+      title: `GATE ${year}${selShift ? ` ${selShift.replace("Shift ", "S")}` : ""}`,
+      subtitle: `Computer Science & IT${selShift ? ` · ${selShift}` : ""}`,
       totalQ: stats.totalQuestions,
       csQ: stats.csCount,
       gaQ: stats.gaCount,
@@ -446,7 +452,7 @@ export default function HomePage() {
 
                 <div className="flex gap-2">
                   <span className="text-sm text-gray-500 self-center">
-                    <span className="font-bold text-[#2b579a]">{filteredCount}</span> questions match
+                    <span className="font-bold text-[#2b579a]">{countLoading ? '…' : filteredCount}</span> questions match
                   </span>
                   <button
                     onClick={handleReset}
@@ -472,8 +478,8 @@ export default function HomePage() {
                   key={s}
                   onClick={() => { setSelSubject(isActive ? "" : s); setSelTopic(""); }}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-all shadow-sm ${isActive
-                      ? "bg-[#2b579a] text-white border-[#2b579a] shadow-md scale-105"
-                      : "bg-white text-gray-700 border-[#dee2e6] hover:border-[#2b579a] hover:text-[#2b579a]"
+                    ? "bg-[#2b579a] text-white border-[#2b579a] shadow-md scale-105"
+                    : "bg-white text-gray-700 border-[#dee2e6] hover:border-[#2b579a] hover:text-[#2b579a]"
                     }`}
                 >
                   <span>{SUBJECT_ICONS[i % SUBJECT_ICONS.length]}</span>
@@ -494,7 +500,11 @@ export default function HomePage() {
                 key={card.id}
                 card={card}
                 filteredCount={filteredCount}
-                hasFilter={!!(selSubject || selTopic)}
+                filteredCsCount={filteredCsCount}
+                filteredGaCount={filteredGaCount}
+                hasFilter={!!(selSubject || selTopic || selYear || selShift || !includeGA)}
+                countLoading={countLoading}
+                selShift={selShift}
                 onStart={() => handleStartExam(card)}
                 onSyllabus={() => setSylModal({ card, syllabusData })}
               />
@@ -548,6 +558,9 @@ export default function HomePage() {
           questions={startModal.questions}
           selSubject={selSubject}
           selTopic={selTopic}
+          filteredCount={filteredCount}
+          filteredCsCount={filteredCsCount}
+          filteredGaCount={filteredGaCount}
           onClose={() => setStartModal(null)}
           onBegin={handleBeginExam}
         />
@@ -568,16 +581,29 @@ export default function HomePage() {
 function ExamCardComponent({
   card,
   filteredCount,
+  filteredCsCount,
+  filteredGaCount,
   hasFilter,
+  countLoading,
+  selShift,
   onStart,
   onSyllabus,
 }: {
   card: ExamCard;
   filteredCount: number;
+  filteredCsCount: number;
+  filteredGaCount: number;
   hasFilter: boolean;
+  countLoading: boolean;
+  selShift: string;
+
   onStart: () => void;
   onSyllabus: () => void;
 }) {
+  const displayTotal = hasFilter ? filteredCount : card.totalQ;
+  const displayCs = hasFilter ? filteredCsCount : card.csQ;
+  const displayGa = hasFilter ? filteredGaCount : card.gaQ;
+
   return (
     <div className="bg-white rounded-2xl border border-[#dee2e6] shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden flex flex-col">
       {/* Card Header */}
@@ -587,7 +613,7 @@ function ExamCardComponent({
         <div className="relative">
           <div className="flex items-start justify-between mb-3">
             <span className="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
-              {card.shift}
+              {selShift}
             </span>
             <span className="text-white/80 text-xs font-medium">{card.duration}</span>
           </div>
@@ -599,15 +625,21 @@ function ExamCardComponent({
       {/* Stats */}
       <div className="grid grid-cols-3 divide-x divide-[#dee2e6] border-b border-[#dee2e6]">
         <div className="p-3 text-center">
-          <p className="text-xl font-black text-[#2b579a]">{hasFilter ? filteredCount : card.totalQ}</p>
+          <p className={`text-xl font-black text-[#2b579a] transition-opacity ${countLoading ? 'opacity-40' : ''}`}>
+            {displayTotal}
+          </p>
           <p className="text-xs text-gray-400">Questions</p>
         </div>
         <div className="p-3 text-center">
-          <p className="text-xl font-black text-green-600">{card.csQ}</p>
+          <p className={`text-xl font-black text-green-600 transition-opacity ${countLoading ? 'opacity-40' : ''}`}>
+            {displayCs}
+          </p>
           <p className="text-xs text-gray-400">CS / Tech</p>
         </div>
         <div className="p-3 text-center">
-          <p className="text-xl font-black text-purple-600">{card.gaQ}</p>
+          <p className={`text-xl font-black text-purple-600 transition-opacity ${countLoading ? 'opacity-40' : ''}`}>
+            {displayGa}
+          </p>
           <p className="text-xs text-gray-400">Aptitude</p>
         </div>
       </div>
@@ -615,7 +647,7 @@ function ExamCardComponent({
       {hasFilter && (
         <div className="px-4 py-2 bg-blue-50 border-b border-[#dee2e6]">
           <p className="text-xs text-[#2b579a] font-semibold">
-            🎯 Filtered: {filteredCount} questions ready
+            🎯 Filtered: {countLoading ? '…' : filteredCount} questions ready
           </p>
         </div>
       )}

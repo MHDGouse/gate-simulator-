@@ -1,28 +1,23 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import {
   FaTimes,
   FaPlay,
-  FaClock,
   FaQuestionCircle,
   FaStar,
+  FaClock,
   FaExclamationTriangle,
-  FaSpinner,
 } from "react-icons/fa";
 import { Question, ExamCard } from "@/lib/questionLoader";
-
-interface QuestionTypeStats {
-  MCQ: number;
-  MSQ: number;
-  NAT: number;
-  total: number;
-}
 
 interface ExamStartModalProps {
   card: ExamCard;
   questions: Question[];
   selSubject: string;
   selTopic: string;
+  filteredCount: number;
+  filteredCsCount: number;
+  filteredGaCount: number;
   onClose: () => void;
   onBegin: (questions?: Question[]) => void;
 }
@@ -32,40 +27,15 @@ export default function ExamStartModal({
   questions,
   selSubject,
   selTopic,
+  filteredCount,
+  filteredCsCount,
+  filteredGaCount,
   onClose,
   onBegin,
 }: ExamStartModalProps) {
-  const [dbStats, setDbStats] = useState<QuestionTypeStats | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  // Fetch question type breakdown from DB if no local questions
-  useEffect(() => {
-    if (questions.length > 0) return;
-
-    setLoading(true);
-    const params = new URLSearchParams();
-    if (selSubject) params.set("subject", selSubject);
-    if (selTopic) params.set("topic", selTopic);
-
-    fetch(`/api/questions/stats?${params.toString()}`)
-      .then((res) => res.json())
-      .then((data) => {
-        // Count question types from the subjectsData or aggregate
-        // We can also add a separate endpoint, but for now use total counts
-        setDbStats({
-          MCQ: 0, // We'll show total from card
-          MSQ: 0,
-          NAT: 0,
-          total: data.totalQuestions || card.totalQ,
-        });
-      })
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, [questions.length, selSubject, selTopic, card.totalQ]);
-
-  // Use local questions if available, otherwise use card/DB stats
+  // Use local questions if available, otherwise use filtered counts from parent
   const hasLocalQuestions = questions.length > 0;
-  const totalQ = hasLocalQuestions ? questions.length : (dbStats?.total || card.totalQ);
+  const totalQ = hasLocalQuestions ? questions.length : filteredCount;
   const mcqCount = hasLocalQuestions ? questions.filter((q) => q.questionType === "MCQ").length : 0;
   const msqCount = hasLocalQuestions ? questions.filter((q) => q.questionType === "MSQ").length : 0;
   const natCount = hasLocalQuestions ? questions.filter((q) => q.questionType === "NAT").length : 0;
@@ -109,9 +79,9 @@ export default function ExamStartModal({
 
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-0 divide-x divide-[#dee2e6] border-b border-[#dee2e6]">
-          <Stat label="Questions" value={loading ? "…" : totalQ} icon={<FaQuestionCircle className="text-[#2b579a]" />} />
-          <Stat label="Total Marks" value={loading ? "…" : totalMarks} icon={<FaStar className="text-yellow-500" />} />
-          <Stat label="Duration" value={loading ? "…" : durationStr} icon={<FaClock className="text-green-600" />} />
+          <Stat label="Questions" value={totalQ} icon={<FaQuestionCircle className="text-[#2b579a]" />} />
+          <Stat label="Total Marks" value={totalMarks} icon={<FaStar className="text-yellow-500" />} />
+          <Stat label="Duration" value={durationStr} icon={<FaClock className="text-green-600" />} />
         </div>
 
         {/* Question Type Breakdown */}
@@ -133,7 +103,7 @@ export default function ExamStartModal({
                 Questions will be randomly selected from the database when you begin.
               </p>
               <p className="text-xs text-gray-400 mt-1">
-                {totalQ} questions available · {card.csQ} CS / Tech · {card.gaQ} Aptitude
+                {filteredCount} questions available · {filteredCsCount} CS / Tech · {filteredGaCount} Aptitude
               </p>
             </div>
           )}
@@ -163,18 +133,14 @@ export default function ExamStartModal({
           <button
             id="begin-exam-btn"
             onClick={() => onBegin(questions)}
-            disabled={totalQ === 0 || loading}
+            disabled={totalQ === 0}
             className="flex-[2] py-3 bg-[#2b579a] hover:bg-blue-800 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {loading ? (
-              <><FaSpinner className="animate-spin" size={13} /> Loading…</>
-            ) : (
-              <><FaPlay size={13} /> Begin Exam</>
-            )}
+            <FaPlay size={13} /> Begin Exam
           </button>
         </div>
 
-        {totalQ === 0 && !loading && (
+        {totalQ === 0 && (
           <p className="text-center text-red-500 text-sm pb-4 px-5">
             No questions found in the database. Try inserting some questions first.
           </p>
